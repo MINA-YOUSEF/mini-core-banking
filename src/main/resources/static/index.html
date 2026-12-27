@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mini Core Banking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Mini Core Banking</h1>
+<p id="message" role="status"></p>
+
+<section>
+    <h2>Customers</h2>
+    <form id="customer-form">
+        <input name="fullName" placeholder="Full name" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="nationalId" placeholder="National ID" required>
+        <button>Add customer</button>
+    </form>
+    <ul id="customers"></ul>
+    <div id="accounts"></div>
+</section>
+
+<section>
+    <h2>Account</h2>
+    <form id="account-form">
+        <input name="accountId" type="number" min="1" placeholder="Account ID" required>
+        <button>Show</button>
+    </form>
+    <p id="details"></p>
+    <a id="export" hidden>Download CSV</a>
+    <table>
+        <thead><tr><th>ID</th><th>Type</th><th>From</th><th>To</th><th>Amount</th><th>Date</th><th>Description</th></tr></thead>
+        <tbody id="history"></tbody>
+    </table>
+</section>
+
+<section>
+    <h2>Deposit / Withdraw</h2>
+    <form id="money-form">
+        <input name="accountId" type="number" min="1" placeholder="Account ID" required>
+        <input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+        <input name="description" placeholder="Description" maxlength="255">
+        <button value="deposit">Deposit</button>
+        <button value="withdraw">Withdraw</button>
+    </form>
+    <h2>Transfer</h2>
+    <form id="transfer-form">
+        <input name="fromAccountId" type="number" min="1" placeholder="From account ID" required>
+        <input name="toAccountId" type="number" min="1" placeholder="To account ID" required>
+        <input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+        <input name="description" placeholder="Description" maxlength="255">
+        <button>Transfer</button>
+    </form>
+</section>
+<script src="app.js"></script>
+</body>
+</html>

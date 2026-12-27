@@ -1,0 +1,313 @@
+{
+  "info": {
+    "name": "Mini Core Banking",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "customerId",
+      "value": "1"
+    },
+    {
+      "key": "accountId",
+      "value": "1"
+    },
+    {
+      "key": "transactionId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create customer",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/customers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fullName\":\"Mona Ali\",\"email\":\"mona{{$timestamp}}@example.com\",\"nationalId\":\"PM{{$timestamp}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set('customerId', pm.response.json().customerId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get all customers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/customers",
+        "header": []
+      }
+    },
+    {
+      "name": "Get customer",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/customers/{{customerId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Update customer",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/customers/{{customerId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fullName\":\"Mona Ali\",\"email\":\"mona{{$timestamp}}@example.com\",\"nationalId\":\"PM{{$timestamp}}\"}"
+        }
+      }
+    },
+    {
+      "name": "Create account",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/customers/{{customerId}}/accounts",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set('accountId', pm.response.json().accountId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get customer accounts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/customers/{{customerId}}/accounts",
+        "header": []
+      }
+    },
+    {
+      "name": "Get account",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/{{accountId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Get balance",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/{{accountId}}/balance",
+        "header": []
+      }
+    },
+    {
+      "name": "Deposit",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/accounts/{{accountId}}/deposit",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":500.00,\"description\":\"Cash\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set('transactionId', pm.response.json().transactionId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Withdraw",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/accounts/{{accountId}}/withdraw",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":50.00}"
+        }
+      }
+    },
+    {
+      "name": "Transfer (to sample account 1)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/transfers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fromAccountId\":{{accountId}},\"toAccountId\":1,\"amount\":25.00}"
+        }
+      }
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/{{accountId}}/transactions",
+        "header": []
+      }
+    },
+    {
+      "name": "History filtered",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/{{accountId}}/transactions?type=DEPOSIT&from=2026-01-01&to=2030-12-31",
+        "header": []
+      }
+    },
+    {
+      "name": "Transaction by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/transactions/{{transactionId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Search by account number",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/transactions?accountNumber=MB0000000001",
+        "header": []
+      }
+    },
+    {
+      "name": "Export CSV",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/{{accountId}}/transactions/export",
+        "header": []
+      }
+    },
+    {
+      "name": "Deactivate account",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/accounts/{{accountId}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"INACTIVE\"}"
+        }
+      }
+    },
+    {
+      "name": "Error: withdraw from inactive (422)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/accounts/{{accountId}}/withdraw",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":1.00}"
+        }
+      }
+    },
+    {
+      "name": "Error: negative amount (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/accounts/{{accountId}}/deposit",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":-1}"
+        }
+      }
+    },
+    {
+      "name": "Error: unknown account (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/999999",
+        "header": []
+      }
+    },
+    {
+      "name": "Activate account",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/accounts/{{accountId}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"ACTIVE\"}"
+        }
+      }
+    },
+    {
+      "name": "Error: delete customer with account (409)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/customers/{{customerId}}",
+        "header": []
+      }
+    }
+  ]
+}
